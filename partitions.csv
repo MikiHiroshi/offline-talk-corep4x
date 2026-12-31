@@ -1,0 +1,6 @@
+# 名前, 種類, 用途, 位置, 大きさ（Flash 16 MB）。対話モデルは microSD の /CoreP4X/chibi_llm.bin
+nvs,      data, nvs,     0xa000,   0x5000,
+phy_init, data, phy,     0xf000,   0x1000,
+factory,  app,  factory, 0x10000,  0x2C0000,
+asr,      data, 0x40,    0x2D0000, 0xAB0000,
+dict,     data, 0x41,    0xD80000, 0x1F0000,

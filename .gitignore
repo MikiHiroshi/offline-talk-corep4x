@@ -1,0 +1,11 @@
+sdkconfig
+sdkconfig.old
+managed_components/
+build*/
+models/
+weights/
+*.bin
+*.zip
+memory.txt
+memory_old.txt
+__pycache__/
