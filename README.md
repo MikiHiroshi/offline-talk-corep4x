@@ -4,7 +4,7 @@
 
 *A fully offline Japanese voice assistant for the M5Stack CoreP4X. It understands and speaks Japanese only.*
 
-![スタックちゃんの顔と会話の画面](docs/face.png)
+https://x.com/miki_hiroshi_77/status/2138279523640852849?Ow=uD-Jl4ncMLMhucfiOqk&s=20
 
 ```
 あなた　　「覚えて。私の犬の名前はポチ」
