@@ -8,6 +8,9 @@
 
 https://x.com/miki_hiroshi_77/status/2138279523640852849?Ow=uD-Jl4ncMLMhucfiOqk&s=20
 
+<img src="[https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/269534/d9d239aa-4f4d-4a88-9b7d-9d93c6151fb0.png](https://x.com/miki_hiroshi_77/status/2138279523640852849?Ow=uD-Jl4ncMLMhucfiOqk&s=20)" alt="x投稿">
+
+
 ```
 あなた　　「覚えて。私の犬の名前はポチ」
 スタック　「覚えたよ。あなたの犬の名前は、ポチだね」
