@@ -3,7 +3,7 @@
 **「覚えて」と声で教えると、電源を切っても忘れないスタックちゃん。** M5Stack CoreP4X（ESP32-P4）の中だけで動く、日本語の音声 AI です。Wi-Fi もクラウドも使いません。
 
 *A fully offline Japanese voice assistant for the M5Stack CoreP4X. It understands and speaks Japanese only.*
-https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/269534/d9d239aa-4f4d-4a88-9b7d-9d93c6151fb0.png
+images/https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/269534/d9d239aa-4f4d-4a88-9b7d-9d93c6151fb0.png
 
 https://x.com/miki_hiroshi_77/status/2138279523640852849?Ow=uD-Jl4ncMLMhucfiOqk&s=20
 
