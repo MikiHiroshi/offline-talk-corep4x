@@ -10,7 +10,7 @@
   <img src="https://twimg.com" alt="スタックちゃんのデモ動画" width="500">
 </a>
 <br>
-<sub>▲ 画像をクリックするとX（旧Twitter）でデモ動画が再生されます</sub>
+<sub>▲ 画像をクリックするとXでデモ動画が再生されます</sub>
 
 
 ```
