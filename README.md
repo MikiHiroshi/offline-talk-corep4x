@@ -6,9 +6,11 @@
 
 <img src="https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/269534/d9d239aa-4f4d-4a88-9b7d-9d93c6151fb0.png" alt="スタックちゃん画面">
 
-https://x.com/miki_hiroshi_77/status/2138279523640852849?Ow=uD-Jl4ncMLMhucfiOqk&s=20
-
-<img src="[https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/269534/d9d239aa-4f4d-4a88-9b7d-9d93c6151fb0.png](https://x.com/miki_hiroshi_77/status/2138279523640852849?Ow=uD-Jl4ncMLMhucfiOqk&s=20)" alt="x投稿">
+<a href="https://x.com/miki_hiroshi_77/status/2138279523640852849">
+  <img src="https://twimg.com" alt="スタックちゃんのデモ動画" width="500">
+</a>
+<br>
+<sub>▲ 画像をクリックするとX（旧Twitter）でデモ動画が再生されます</sub>
 
 
 ```
