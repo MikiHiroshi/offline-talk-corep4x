@@ -151,11 +151,11 @@ python -m esptool --chip esp32p4 -p PORT -b 921600 write_flash 0x2D0000 asr_raw.
 
 | 役割 | 使わせていただいたもの | 作者 |
 |---|---|---|
-| 聞く | [chibi-ASR](https://huggingface.co/simulacra-inc/chibi-asr) | simulacra-inc |
-| 聞く | [CoreP4X 移植版](https://github.com/nnn112358/Chibi-ASR_for_M5CoreP4X) | nnn112358 |
-| 雑談 | [chibi-llm](https://huggingface.co/simulacra-inc/chibi-llm)（元のモデルは [LLM-jp](https://huggingface.co/llm-jp/llm-jp-3-150m-instruct3)） | simulacra-inc |
-| 読み | [Kana-C Mini](https://github.com/kyoro/kana-c-mini) | kyoro |
-| 話す | [Koyori-TTS Nano](https://github.com/yossy79/Koyori-TTS-Nano) | yossy |
+| 聞く | [chibi-ASR](https://huggingface.co/simulacra-inc/chibi-asr) | @gyakuse |
+| 聞く | [CoreP4X 移植版](https://github.com/nnn112358/Chibi-ASR_for_M5CoreP4X) | @nnn112358 |
+| 雑談 | [chibi-llm](https://huggingface.co/simulacra-inc/chibi-llm)（元のモデルは [LLM-jp](https://huggingface.co/llm-jp/llm-jp-3-150m-instruct3)） | @gyakuse |
+| 読み | [Kana-C Mini](https://github.com/kyoro/kana-c-mini) | @kyoro353 |
+| 話す | [Koyori-TTS Nano](https://github.com/yossy79/Koyori-TTS-Nano) | @yossy0107 |
 | 顔 | [m5stack-avatar](https://github.com/stack-chan/m5stack-avatar) | Shinya Ishikawa（ししかわ） |
 
 音声合成：Koyori-TTS Nano（Koyori）
