@@ -10,6 +10,10 @@
 | [chibi-llm](https://huggingface.co/simulacra-inc/chibi-llm)（simulacra-inc）。[llm-jp-3-150m-instruct3](https://huggingface.co/llm-jp/llm-jp-3-150m-instruct3)（LLM-jp）を改変したモデル | Release の `chibi_llm.bin` | Apache-2.0（[本文](licenses/chibi-llm-LICENSE.txt)） | GPTQ で 3 bit / 4 bit に量子化し、独自の形式にした。埋め込み表は 16 bit 浮動小数点 |
 | Koyori の音響モデル（yossy） | `components/koyori/speakers/koyori/model/`、Release のファームウェア | [Koyori Model License 2.0](components/koyori/LICENSE-model.md) と [Koyori Voice Terms 1.0](components/koyori/speakers/koyori/NOTICE.md) | なし |
 | Kana-C Mini の辞書 `kana-135k.krd` | Release のファームウェア | [辞書の権利表示](licenses/kana-c-mini-dictionary-NOTICE.txt)（NAIST、UniDic Consortium ほか） | なし（名前だけ `dict.bin` に変更） |
+| 図書館の事実：[Wikidata](https://www.wikidata.org/) | Release の `library.idx` | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.ja) | 2027-01-02 時点の事実を選び、短い話し言葉の文にした |
+| 図書館の名前の読みの一部：[ウィキペディア日本語版](https://ja.wikipedia.org/)の各記事の書き出し（ウィキペディアの執筆者） | Release の `library.idx` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ja) | 読みがなだけを取り出し、カタカナにして検索用の目次に入れた。元の記事は、項目の名前で検索すると見つかる |
+
+`library.idx` は、上の読みを含むため CC BY-SA 4.0 で配布します。プログラムの MIT License には含まれません。
 
 **Koyori のモデルを含む製品を受け取った方、さらに配る方にも、同じ条件が適用されます。** 生成した声は動画などの作品に使えますが、再利用のための音声素材として配ること、声質を第三者が再利用できるようにすること、なりすましに使うことは禁止されています。学習データの出典は [components/koyori/THIRD_PARTY_NOTICES.md](components/koyori/THIRD_PARTY_NOTICES.md) にあります。
 

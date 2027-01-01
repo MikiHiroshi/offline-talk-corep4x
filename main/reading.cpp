@@ -1,5 +1,6 @@
 #include "reading.h"
 #include "kana_c.h"
+#include "speech_fix.h"
 #include <esp_heap_caps.h>
 #include <esp_partition.h>
 
@@ -32,3 +33,5 @@ std::string reading_of(const std::string &text) {
     if (kana_convert(&reader, work, s.c_str(), out, OUT_BYTES, KANA_SPOKEN | KANA_NUMBERS | KANA_KEEP_ASCII) < 0) return {};
     return out;
 }
+
+std::string speech_of(const std::string &text) { return speech_safe(reading_of(speech_fix(text))); }

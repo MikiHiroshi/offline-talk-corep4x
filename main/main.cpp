@@ -11,6 +11,7 @@
 #include "brain.h"
 #include "face_ui.h"
 #include "knowledge.h"
+#include "library.h"
 #include "listener.h"
 #include "memory.h"
 #include "prefetch.h"
@@ -44,7 +45,7 @@ static void fail(const std::string &why) {
 }
 
 // 返事を作り、1 文できるごとに読み上げる（全文を待たないので、声が早く出る）
-static void answer(const std::string &heard, int heard_ms) {
+static void answer(const std::string &heard, const std::string &kana, int heard_ms) {
     struct Lend { ~Lend() { brain_lend(); } } lend_after;   // 話し終わったら、また音声認識に貸す
     app.phase = Phase::Thinking;
     BrainStats lm;
@@ -52,14 +53,14 @@ static void answer(const std::string &heard, int heard_ms) {
     bool opened = false;
     auto say = [&](const std::string &sentence) {
         if (app.stop_speech && opened) return;
-        shown += sentence;
+        shown += ruby(sentence, false);
         app.set_text(nullptr, &shown, nullptr);
-        const std::string kana = reading_of(sentence);
-        printf("@SENTENCE %s | %s\n", sentence.c_str(), kana.c_str());
+        const std::string voice = speech_of(ruby(sentence, true));
+        printf("@SENTENCE %s | %s\n", ruby(sentence, false).c_str(), voice.c_str());
         if (!opened) { speech_open(); app.phase = Phase::Speaking; opened = true; }
-        speech_add(kana);
+        speech_add(voice);
     };
-    if (!brain_reply(heard, say, &lm) && !opened) say("ごめんね。もう一度言ってくれる？");
+    if (!brain_reply(heard, kana, say, &lm) && !opened) say("ごめんね。もう一度言ってくれる？");
     const int64_t t_prepare = esp_timer_get_time();
     brain_prepare();
     const int prepare_ms = (esp_timer_get_time() - t_prepare) / 1000;
@@ -88,18 +89,18 @@ static void handle_heard(const Heard &h) {
     if (!h.ok || !meaningful(heard)) return;
     if (heard != h.text) printf("@REPAIR %s\n", heard.c_str());
     app.set_text(&heard, &none, &none);
-    answer(heard, h.wait_ms);
+    answer(heard, h.kana, h.wait_ms);
 }
 
 static void run_command(Command &c) {
     const std::string none;
     if (c.name == "ASK") {
         app.set_text(&c.arg, &none, &none);
-        answer(c.arg, 0);
+        answer(c.arg, none, 0);
     } else if (c.name == "SAY") {
         app.phase = Phase::Speaking;
         SpeechStats s;
-        const std::string kana = reading_of(c.arg);
+        const std::string kana = speech_of(c.arg);
         printf("@KANA %s\n", kana.c_str());
         const bool ok = speech_say(kana, &s);
         printf("@SAY ok=%d first=%d synth=%d audio=%d\n", ok, s.first_ms, s.synth_ms, s.audio_ms);
@@ -208,10 +209,11 @@ extern "C" void app_main() {
     if (!sd_begin(&why)) fail(why);
     if (!brain_begin(recognizer->staging(), recognizer->staging_bytes(), &why, [](int percent) { app.set_note("モデルを読み込んでいます " + std::to_string(percent) + "%"); })) fail(why);
     const int64_t t2 = esp_timer_get_time();
-    const int facts = knowledge_load(), learned = memory_load();
+    int books;
+    const int facts = knowledge_load(&books), learned = memory_load();
     brain_lend();
-    printf("@BOOT asr=%d llm=%d knowledge=%d+%d/%dms pie=%d free_int=%uKB free_psram=%uKB\n", int((t1 - t0) / 1000), int((t2 - t1) / 1000),
-           facts, learned, int((esp_timer_get_time() - t2) / 1000), pie, free_kb(MALLOC_CAP_INTERNAL), free_kb(MALLOC_CAP_SPIRAM));
+    printf("@BOOT asr=%d llm=%d knowledge=%d+%d+%d/%dms pie=%d free_int=%uKB free_psram=%uKB\n", int((t1 - t0) / 1000), int((t2 - t1) / 1000),
+           facts, books, learned, int((esp_timer_get_time() - t2) / 1000), pie, free_kb(MALLOC_CAP_INTERNAL), free_kb(MALLOC_CAP_SPIRAM));
 
     app.phase = Phase::Speaking;
     app.set_note("こんにちは。画面をさわると、お話しできるよ。");

@@ -23,6 +23,8 @@ inline bool ends(const std::string &s, const char *word) {
     const size_t n = strlen(word);
     return s.size() >= n && !s.compare(s.size() - n, n, word);
 }
+// 「マイケル・ジャクソン」と、聞き取りの「マイケルジャクソン」を同じに扱う
+inline std::string dotless(std::string s) { replace_all(s, "・", ""); return s; }
 // 比べるための読み（かな）。句読点は除く
 inline std::string spoken(const std::string &text) {
     std::string s = reading_of(text);

@@ -1,5 +1,6 @@
 // 覚える・忘れる・思い出す言い回しの試験（PC 用）: memory_test dict.bin < 発話（1 行 1 件、「## 」で始まる行は会話の切れ目と再起動）
 #include "../main/knowledge.h"
+#include "../main/speech_fix.h"
 #include "../main/memory.h"
 #include "../main/reading.h"
 #include "kana_c.h"
@@ -13,11 +14,13 @@ std::string reading_of(const std::string &t) {
     static char out[4096];
     return kana_convert(&reader, &work, t.c_str(), out, sizeof out, KANA_SPOKEN | KANA_NUMBERS | KANA_KEEP_ASCII) < 0 ? "" : out;
 }
+std::string speech_of(const std::string &t) { return speech_safe(reading_of(speech_fix(t))); }
 int main(int, char **v) {
     std::ifstream in(v[1], std::ios::binary);
     const std::string dict((std::istreambuf_iterator<char>(in)), {});
     if (kana_open(&reader, dict.data(), dict.size()) != KANA_OK) return 2;
-    knowledge_load(); memory_load();
+    int books;
+    knowledge_load(&books); memory_load();
     for (std::string s, a; std::getline(std::cin, s);) {
         if (!s.compare(0, 2, "##")) { memory_end_talk(); printf("%s（再読込 %d 件）\n", s.c_str(), memory_load()); continue; }
         const size_t bar = s.find('|');   // 「漢字の結果|かなの結果」

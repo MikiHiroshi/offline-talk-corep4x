@@ -3,6 +3,7 @@
 #include "chibi_llm.h"
 #include "chibi_asr/kernels.h"
 #include "knowledge.h"
+#include "library.h"
 #include "memory.h"
 #include "prefetch.h"
 #include "sd_store.h"
@@ -207,16 +208,16 @@ bool brain_prepare() {
     return same > 0 && clm_set_prompt(a.data(), int(same), nullptr);
 }
 
-bool brain_reply(const std::string &heard, const std::function<void(const std::string &)> &say, BrainStats *st) {
+bool brain_reply(const std::string &heard, const std::string &kana, const std::function<void(const std::string &)> &say, BrainStats *st) {
     const int64_t t0 = esp_timer_get_time();
     auto ms = [&] { return int((esp_timer_get_time() - t0) / 1000); };
     std::string known;
     // 声で教わったこと → 知識ノートと計算 → 「まだ教わっていない」の順に当てはめ、どれでもなければ雑談として考える
-    if (memory_answer(heard, &known) || knowledge_answer(heard, &known) || memory_unknown(heard, &known)) {   // 事実と計算は、あやふやに作らず決まった答えを返す
+    if (memory_answer(heard, &known) || knowledge_answer(heard, &known, kana) || memory_unknown(heard, &known)) {   // 事実と計算は、あやふやに作らず決まった答えを返す
         st->from_knowledge = true;
         st->first_ms = ms();
         say(known);
-        remember(heard, known);
+        remember(heard, ruby(known, false));
         st->total_ms = ms();
         return true;
     }
