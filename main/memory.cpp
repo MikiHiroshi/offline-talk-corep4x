@@ -384,7 +384,7 @@ bool memory_answer(const std::string &heard, std::string *answer) {
         // 前後の長いほうが、覚えてほしい内容
         if (learn(tail.size() > head.size() ? tail : head, answer)) return true;
         ask = Ask::WhatToLearn;
-        *answer = head.size() + tail.size() > 18 ? "ごめんね、うまく聞きとれなかったよ。犬の名前はポチ、みたいに教えてくれる？" : "うん。なにを、覚えればいい？";
+        *answer = head.size() + tail.size() > 18 ? "ごめんね、うまく聞きとれなかったよ。私の夢は世界一周、みたいに教えてくれる？" : "うん。なにを、覚えればいい？";
         return true;
     }
     for (const char *w : {"忘れて", "わすれて"}) {
