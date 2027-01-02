@@ -48,15 +48,17 @@
    ```
 5. 書き込みます。
    ```
-   python -m esptool --chip esp32p4 -p PORT -b 921600 write_flash 0x0 offline-talk-corep4x-v1.1.0.bin
+   python -m esptool --chip esp32p4 -p PORT -b 921600 write_flash 0x0 offline-talk-corep4x-v1.1.1.bin
    ```
 
 `PORT` は `COM3` や `/dev/ttyACM0` など、CoreP4X のポート名に置きかえてください。
 元に戻すときは `write_flash 0x0 backup.bin` です。バックアップには Wi-Fi の設定などが入っていることがあるので、人に渡さないでください。
 
-### v1.0.0 から更新するとき
+### 前の版から更新するとき
 
-`knowledge.txt` は v1.0.0 と同じです。自分で書き足した方は**上書きせず**、ほかのファイルをカードの `CoreP4X` フォルダーに足してください。声で教えたこと（`memory.txt`）は zip に入っていないので、そのまま残ります。そのあと、手順 5 の書き込みをします。音量は初期値に戻ります。
+**v1.1.0 から：** カードの中身は同じです。手順 5 の書き込みだけをします。音量は初期値に戻ります。
+
+**v1.0.0 から：** `knowledge.txt` は v1.0.0 と同じです。自分で書き足した方は**上書きせず**、ほかのファイルをカードの `CoreP4X` フォルダーに足してください。声で教えたこと（`memory.txt`）は zip に入っていないので、そのまま残ります。そのあと、手順 5 の書き込みをします。音量は初期値に戻ります。
 
 ## 使い方
 
